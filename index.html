@@ -432,6 +432,7 @@ p,li,td{text-wrap:pretty}
 .chg .cnote{background:#fffdf8;border:2px solid #c4622d;border-radius:10px;padding:14px;margin-top:22px;font-weight:700;text-align:left}.chg .small{font-size:13px;color:#6d5645;margin:10px 0}
 </style>
 <meta name="robots" content="noindex,nofollow">
+<style>.apply-sec{text-align:center}.apply-sec .seatbig{font-size:30px;font-weight:900;color:#c4622d;margin:6px 0}.apply-sec .when2{font-weight:700;margin:0 0 4px}#tourForm{max-width:520px;margin:20px auto 0;text-align:left}#tourForm label{display:block;font-weight:700;margin:0 0 14px}#tourForm input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;font-size:16px;border:1px solid #cbb99b;border-radius:8px;background:#fff;color:#3d2a1e;color-scheme:light}#tourForm .hp{position:absolute!important;left:-9999px;width:1px!important;height:1px}#tourForm .policy{background:#fffdf8;border:2px solid #c4622d;border-radius:10px;padding:14px;margin:20px 0 14px}#tourForm .policy h3{margin:0 0 8px;font-size:16px}#tourForm .policy ul{margin:0;padding-left:1.2em}#tourForm .deem{font-weight:900;margin:12px 0 0}#tourForm .chk{display:flex;gap:10px;align-items:flex-start}#tourForm .chk input{width:22px;height:22px;flex:none}#tourForm button{display:block;width:100%;padding:15px;font-size:17px;font-weight:900;border:0;border-radius:40px;background:#c4622d;color:#fff;cursor:pointer}#tourForm button:disabled{background:#b9aa94;cursor:default}#tourForm .msg{color:#a4372a;font-weight:700;text-align:center}.apply-sec .done{font-weight:900;background:#fffdf8;border:2px solid #c4622d;border-radius:10px;padding:16px;margin-top:20px}</style>
 </head>
 <body>
 
@@ -454,7 +455,7 @@ p,li,td{text-wrap:pretty}
   <p class="w-bus"><budoux-ja>超小型バス｜各自自責のAI活用＆レムケなつこのアマチュア通訳で</budoux-ja></p>
   <ul class="w-list">
     <li><budoux-ja>ウィーン発着</budoux-ja></li>
-    <li><budoux-ja>定員7名</budoux-ja></li>
+    <li><budoux-ja>定員7名</budoux-ja><span class="seatnum"></span></li>
     <li><budoux-ja>お申し込み：2027年1月募集開始（3月末まで）｜<span class="soon">現在は受付前です</span></budoux-ja></li>
   </ul>
 </div></section>
@@ -1111,6 +1112,50 @@ p,li,td{text-wrap:pretty}
   <p><budoux-ja>海外のツアーでは、日本国内のように、すべてを自分の責任でお願いすることはできません。それでも、この思いは、今回も変わらず大切にしています。</budoux-ja></p>
   
 </div></section>
+
+<section class="band cream apply-sec" id="apply"><div class="in">
+  <h2>お申し込み</h2>
+  <p class="seatbig"><span class="seatnum2">定員7名</span></p>
+  <p class="when2">2027年1月募集開始（3月末まで）</p>
+</div></section>
+
+<script>
+(function(){
+  var GAS="https://script.google.com/macros/s/AKfycbx_zH661VTJPssyVZNmvvt2iCzvHmuYeLeee2ARXN9ZlxQ6LMxsSJltYoltGyLD8_eAZQ/exec",state=null;
+  var q=new URLSearchParams(location.search),testKey=q.get("test")||"";
+  var form=document.getElementById("tourForm");
+  function show(){
+    if(!state)return;
+    var full=state.left<1;
+    var t=full?"満席になりました":"残り"+state.left+"席";
+    [].forEach.call(document.querySelectorAll(".seatnum"),function(e){e.textContent="（"+t+"）"});
+    document.querySelector(".seatnum2").textContent=full?t:t+"（定員"+state.cap+"名）";
+    if(!form)return;
+    var closed=!testKey&&(full||!state.started||state.ended);
+    [].forEach.call(form.querySelectorAll("input,button"),function(e){e.disabled=closed});
+    var b=form.querySelector("button");
+    b.textContent=testKey?"申し込む":full?"満席のため受付を終了しました":state.ended?"受付を終了しました":!state.started?"2027年1月から申し込めます":"申し込む";
+  }
+  function load(){return fetch(GAS+"?action=tour_seats&t="+Date.now()).then(function(r){return r.json()}).then(function(j){state=j;show()}).catch(function(){})}
+  load();setInterval(function(){if(!document.hidden)load()},30000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+  if(!form)return;
+  var msg=form.querySelector(".msg"),btn=form.querySelector("button");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();msg.textContent="";
+    var f=form.elements;
+    if(!f.name.value.trim()||!f.company.value.trim()||!f.tel.value.trim()||f.email.value.indexOf("@")<1){msg.textContent="お名前・会社名・メールアドレス・電話番号を入力してください。";return}
+    if(!f.agree.checked){msg.textContent="キャンセルポリシーの確認欄にチェックを入れてください。";return}
+    btn.disabled=true;
+    var d={action:"tour_apply",name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),agree:"1",policy:"2026-12-10",src:q.get("src")||"",test:testKey,website:f.website.value};
+    fetch(GAS,{method:"POST",body:new URLSearchParams({payload:JSON.stringify(d)})}).then(function(r){return r.text()}).then(function(t){
+      if(t==="ok"){form.hidden=true;document.querySelector(".apply-sec .done").hidden=false;load();return}
+      msg.textContent=t==="full"?"満席になりました。":t==="closed"?"受付期間外です。":"送信できませんでした。入力内容をご確認ください。";
+      btn.disabled=false;load();
+    }).catch(function(){msg.textContent="送信できませんでした。時間をおいて、もう一度お試しください。";btn.disabled=false});
+  });
+})();
+</script>
 
 <section class="closing"><div class="in">
   <p class="meet"><budoux-ja>オーストリアでお会いできるのを楽しみにしています！</budoux-ja></p>
