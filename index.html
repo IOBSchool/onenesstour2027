@@ -1094,7 +1094,7 @@ li.award-li{font-weight:inherit}
         <p class="name">レムケなつこ</p>
         <p class="role"><span class="nw" style="display:block">ドイツ法人オーガニックビジネス研究所（IOB）</span><span class="nw" style="display:block">代表／オーガニック教育の専門家</span></p>
         <div class="bio">
-          <p>慶應義塾大学経済学部を卒業後、ボリビアでJICA青年海外協力隊、メキシコでJICA専門家として、途上国の生産者支援に携わる。その現場での気づきからオーガニックに出会い、<span class="nw">2009年</span>に渡独。</p>
+          <p>慶應義塾大学経済学部を卒業。20代でボリビアでJICA青年海外協力隊、メキシコでJICA専門家として、途上国の生産者支援に携わる。その現場での気づきからオーガニックに出会い、<span class="nw">2009年</span>に渡独。</p>
           <p>ドイツ政府給付型奨学金（DAAD）でホーヘンハイム大学大学院にて有機農業を専攻し、修士号を取得。オーガニックセクターの国際組織IFOAM – Organics Internationalのリーダーシップ研修に、日本人として初めて選抜される。</p>
           <p><span class="nw">2017年</span>に教育事業を始め、IOBは延べ<span class="nw">1,900人以上</span>が学ぶ日本最大級のオーガニックコミュニティに。オーガニック大手小売企業のビオセボンジャポンでは、年間の成長研修（従業員300名以上・<span class="nw">2026〜2027年</span>）を担当。</p>
           <p class="lead">そのほかにも、日本とヨーロッパのオーガニック市場をつなぐ事業を続けています。</p>
@@ -1130,7 +1130,7 @@ li.award-li{font-weight:inherit}
     <label>お名前<input name="name" autocomplete="name" maxlength="80" required></label>
     <label>会社名<input name="company" autocomplete="organization" maxlength="120" required></label>
     <label>メールアドレス<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-    <label>電話番号<input name="tel" type="tel" autocomplete="tel" maxlength="40" required></label>
+    <label>請求書のご住所（国・郵便番号から）<input name="address" autocomplete="street-address" maxlength="300" required></label>
     <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="policy">
       <h3>お申し込み条件・キャンセルポリシー</h3>
@@ -1176,10 +1176,10 @@ li.award-li{font-weight:inherit}
   form.addEventListener("submit",function(e){
     e.preventDefault();msg.textContent="";
     var f=form.elements;
-    if(!f.name.value.trim()||!f.company.value.trim()||!f.tel.value.trim()||f.email.value.indexOf("@")<1){msg.textContent="お名前・会社名・メールアドレス・電話番号を入力してください。";return}
+    if(!f.name.value.trim()||!f.company.value.trim()||!f.address.value.trim()||f.email.value.indexOf("@")<1){msg.textContent="お名前・会社名・メールアドレス・請求書のご住所を入力してください。";return}
     if(!f.agree.checked){msg.textContent="キャンセルポリシーの確認欄にチェックを入れてください。";return}
     btn.disabled=true;
-    var d={action:"tour_apply",name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),agree:"1",policy:"2026-12-22",src:q.get("src")||"",test:testKey,website:f.website.value};
+    var d={action:"tour_apply",name:f.name.value.trim(),company:f.company.value.trim(),email:f.email.value.trim(),address:f.address.value.trim(),agree:"1",policy:"2026-12-22",src:q.get("src")||"",test:testKey,website:f.website.value};
     fetch(GAS,{method:"POST",body:new URLSearchParams({payload:JSON.stringify(d)})}).then(function(r){return r.text()}).then(function(t){
       if(t==="ok"){form.hidden=true;document.querySelector(".apply-sec .done").hidden=false;load();return}
       msg.textContent=t==="full"?"満席になりました。":t==="closed"?"受付期間外です。":"送信できませんでした。入力内容をご確認ください。";
