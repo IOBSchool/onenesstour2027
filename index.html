@@ -835,6 +835,21 @@ details.more>summary{border:1px solid #000;border-radius:999px;color:#000;paddin
   .fv .lead2{font-size:18px;max-width:none}
   .fv h1.brand,.fv .yr2{font-size:16px}
 }
+
+/* 以前から変わったところ：項目ごとにまとめる */
+.chg .chg-lead{font-size:22px;line-height:1.5;margin:0 0 22px}
+.chg-g{border-bottom:1px solid #000}
+.chg-g .cg{display:grid;grid-template-columns:68px 1fr;column-gap:14px;align-items:start;padding:16px 0;border-top:1px solid #000}
+.chg-g .cg-l{margin:0;font-size:14px;font-weight:700;line-height:1.75;letter-spacing:.04em}
+.chg-g ul{margin:0;padding:0;list-style:none}
+.chg .chg-g li{border:0;background:transparent;padding:0;margin:0 0 8px;font-size:16px;font-weight:400;line-height:1.75}
+.chg .chg-g li:last-child{margin-bottom:0}
+.chg-days{display:grid;gap:12px;margin:28px 0 0}
+.chg-days .cd{background:#f5f5f5;border-radius:8px;padding:18px 18px 16px}
+.chg-days .cd-h{margin:0 0 8px;font-size:17px;font-weight:700;line-height:1.5}
+.chg-days .cd p:not(.cd-h){margin:0;font-size:15px;line-height:1.8}
+.chg-days+.small{margin-top:16px}
+@media(min-width:620px){.chg-days{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1483,7 +1498,18 @@ details.more>summary{border:1px solid #000;border-radius:999px;color:#000;paddin
 <section class="band cream chg"><div class="in">
   <h2>以前から変わったところ</h2>
   <p class="chg-lead">自責ツアーに完全戻しました！</p>
-  <ul><li>全日程、昼食代・夕食代各自負担へ</li><li>ホテル5つ星から2つ星へ</li><li>宿泊手配日数を４泊へ（１泊減：初日はウィーン市内で各自予約手配）</li><li>8人乗り超小型バスへ</li><li>バスの貸切6日間を4日間に</li><li>ウィーン滞在時は公共機関で移動で</li><li>帰りの空港までは公共機関で移動</li><li>プロ通訳全日程同行なしで、各自自責のAI活用＆レムケなつこのアマチュア通訳で</li><li>飛行機チケット各自予約手配</li><li><b style='display:block;color:#9c4519'>7月25日（日）：ウィーン到着日</b><span style='display:block;font-weight:500'>参加者は各自でウィーン空港までお越しください。参加者は、この日の夜に宿泊するウィーン市内のホテルをご自身で予約してください。この日の宿泊費は参加費に含まれません。</span><b style='display:block;color:#9c4519;margin-top:12px'>7月26日（月）：視察開始日</b><span style='display:block;font-weight:500'>参加者は朝7:30にウィーン市内で集合します。集合場所は、参加者に連絡します。参加者は集合後、バスに乗って視察を開始します。</span></li><li>海外旅行保険は各自でご加入手配（死亡保険は付きません）</li></ul>
+  <div class="chg-g">
+    <div class="cg"><p class="cg-l">食事</p><ul><li>全日程、昼食代・夕食代各自負担へ</li></ul></div>
+    <div class="cg"><p class="cg-l">宿泊</p><ul><li>ホテル5つ星から2つ星へ</li><li>宿泊手配日数を４泊へ（１泊減：初日はウィーン市内で各自予約手配）</li></ul></div>
+    <div class="cg"><p class="cg-l">移動</p><ul><li>8人乗り超小型バスへ</li><li>バスの貸切6日間を4日間に</li><li>ウィーン滞在時は公共機関で移動で</li><li>帰りの空港までは公共機関で移動</li></ul></div>
+    <div class="cg"><p class="cg-l">通訳</p><ul><li>プロ通訳全日程同行なしで、各自自責のAI活用＆レムケなつこのアマチュア通訳で</li></ul></div>
+    <div class="cg"><p class="cg-l">飛行機</p><ul><li>飛行機チケット各自予約手配</li></ul></div>
+    <div class="cg"><p class="cg-l">保険</p><ul><li>海外旅行保険は各自でご加入手配（死亡保険は付きません）</li></ul></div>
+  </div>
+  <div class="chg-days">
+    <div class="cd"><p class="cd-h">7月25日（日）：ウィーン到着日</p><p>参加者は各自でウィーン空港までお越しください。参加者は、この日の夜に宿泊するウィーン市内のホテルをご自身で予約してください。この日の宿泊費は参加費に含まれません。</p></div>
+    <div class="cd"><p class="cd-h">7月26日（月）：視察開始日</p><p>参加者は朝7:30にウィーン市内で集合します。集合場所は、参加者に連絡します。参加者は集合後、バスに乗って視察を開始します。</p></div>
+  </div>
   <p class="small">到着日：7月25日（日）／集合・視察開始：7月26日（月）</p>
 </div></section>
 
